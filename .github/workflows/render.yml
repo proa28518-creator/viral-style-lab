@@ -19,6 +19,7 @@ jobs:
       - run: npm install --no-save puppeteer-core@23
       - run: node capture.mjs --frames=10,40,85
       - run: node capture-showcase.mjs
+      - run: node capture-full.mjs
       - name: Commit renders
         run: |
           git config user.name "github-actions[bot]"

@@ -20,7 +20,7 @@ await page.setViewport({ width: 540, height: 960, deviceScaleFactor: 1 });
 page.on('pageerror', e => console.log('[pageerror]', e.message));
 page.on('console', m => { if (m.type() === 'error') console.log('[page]', m.text()); });
 for (const s of ['full']) {
-  await page.goto(`http://127.0.0.1:${port}/showcase.html?style=${s}`, { waitUntil: 'networkidle0', timeout: 90000 });
+  await page.goto(`http://127.0.0.1:${port}/full.html`, { waitUntil: 'networkidle0', timeout: 90000 });
   await page.waitForFunction(() => window.__ready === true, { timeout: 60000 });
   await new Promise(r => setTimeout(r, 400));
   const url = await page.evaluate(() => { window.__setFrame(40); return document.querySelector('canvas').toDataURL('image/png'); });

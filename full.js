@@ -14,14 +14,15 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x120f16);
 scene.fog = new THREE.FogExp2(0x120f16, 0.062);
 const camera = new THREE.PerspectiveCamera(32, W / H, 0.1, 80);
-camera.position.set(0.6, 2.7, 7.4); camera.lookAt(0, 1.75, 0);
+camera.position.set(0.5, 2.35, 5.4); camera.lookAt(0, 1.6, 0);
 
-scene.add(new THREE.HemisphereLight(0x8fb2d8, 0x2a1d14, 0.65));
-const key = new THREE.PointLight(0xffb45e, 62, 22, 2);
-key.position.set(-1.7, 3.3, 1.6); key.castShadow = true;
+scene.add(new THREE.HemisphereLight(0x9fc0e0, 0x3a2c20, 1.0));
+const key = new THREE.PointLight(0xffc07a, 70, 22, 2);
+key.position.set(-2.2, 3.3, 3.2); key.castShadow = true;
 key.shadow.mapSize.set(1024, 1024); key.shadow.bias = -0.0015; scene.add(key);
-const rim = new THREE.DirectionalLight(0x9fc4ff, 2.4); rim.position.set(3.5, 4.2, -4); scene.add(rim);
-const fill = new THREE.PointLight(0xffc98a, 8, 12, 2); fill.position.set(2.2, 1.2, 2.8); scene.add(fill);
+const rim = new THREE.DirectionalLight(0x9fc4ff, 2.0); rim.position.set(3.5, 4.2, -4); scene.add(rim);
+const fill = new THREE.PointLight(0xffe0b0, 16, 14, 2); fill.position.set(1.5, 2.0, 4.2); scene.add(fill);
+const camFill = new THREE.PointLight(0xfff0dd, 10, 12, 2); scene.add(camFill);
 
 const ground = new THREE.Mesh(new THREE.CircleGeometry(9, 48),
   new THREE.MeshStandardMaterial({ color: 0x2b241e, roughness: 0.95 }));
@@ -70,7 +71,9 @@ function setFrame(f) {
   if (!ready) return;
   const dt = 0.033;
   mixers.forEach(m => m.update(dt));
-  key.intensity = 62 * (0.93 + 0.07 * Math.sin(f * 0.12));
+  const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
+  camFill.position.copy(camera.position).addScaledVector(fwd, 1.5);
+  key.intensity = 70 * (0.93 + 0.07 * Math.sin(f * 0.12));
   const pa = dgeo.attributes.position;
   for (let i = 0; i < N; i++) {
     const p = dp[i], ph = dph[i], t = f * 0.07;

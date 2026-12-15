@@ -1,0 +1,17 @@
+{
+  "comment": "My original 3D builder specs (colours chosen for this project). Captions: one word per beat, lowercase, as in the latest reference videos.",
+  "characters": {
+    "kid":     { "skin": "#FFF6EA", "hair": "#2E2226", "torso": "#7FA3C4", "trousers": "#2C3346", "accent": "#C0392B", "detail": "#5F84A8", "hat": "none",   "buildW": 0.72 },
+    "chief":   { "skin": "#FFF2DF", "hair": "#20242C", "torso": "#D9D0BC", "trousers": "#3A4152", "accent": "#8A6D3B", "detail": "#6B4E35", "hat": "beanie", "hatColor": "#31405F", "beard": "full", "buildW": 0.96 },
+    "cook":    { "skin": "#FFF3E2", "hair": "#4A3226", "torso": "#8A97A3", "trousers": "#3B3B44", "accent": "#D8CFB4", "detail": "#6E6250", "hat": "flatcap", "hatColor": "#9C7A3C", "buildW": 0.90 },
+    "skipper": { "skin": "#FFF6EA", "hair": "#3A3A40", "torso": "#26365A", "trousers": "#1B2130", "accent": "#E0B94C", "detail": "#EFE9DC", "hat": "peaked", "hatColor": "#232D46", "mustache": true, "buildW": 0.92 }
+  },
+  "captions": [
+    [0, 7, "six"], [7, 14, "men"], [14, 22, "tapped,"], [22, 27, "is"], [27, 32, "there"],
+    [32, 37, "any"], [37, 45, "hope"], [45, 52, "from"], [52, 57, "inside"], [57, 62, "a"],
+    [62, 70, "sunken"], [70, 82, "submarine."], [82, 90, "it's"], [90, 97, "1927,"],
+    [97, 103, "and"], [103, 109, "a"], [109, 116, "coast"], [116, 123, "guard"],
+    [123, 129, "ship"], [129, 136, "chasing"], [136, 150, "whiskey"], [150, 160, "smugglers"],
+    [160, 170, "off"], [170, 180, "cape cod."]
+  ]
+}

@@ -54,7 +54,7 @@ function styleMesh(mesh) {
     const base = src?.color ? src.color.clone() : new THREE.Color(0x9aa7c4);
     mesh.material = new THREE.MeshToonMaterial({ color: base, gradientMap: gradTex });
     const o = new THREE.Mesh(mesh.geometry, outlineMat);
-    o.scale.setScalar(1.035); o.raycast = () => {}; mesh.add(o);
+    o.scale.setScalar(1.035); o.raycast = () => {}; o.userData.isOutline = true; mesh.add(o);
   } else if (STYLE === 'c') {
     const base = src?.color ? src.color.clone() : new THREE.Color(0x9aa7c4);
     mesh.material = new THREE.MeshStandardMaterial({ color: base, roughness: 0.92, metalness: 0.0, flatShading: true });
@@ -84,7 +84,9 @@ function normalize(obj, height) {
   obj.scale.setScalar(s);
   const b2 = new THREE.Box3().setFromObject(obj);
   obj.position.y -= b2.min.y;
-  obj.traverse(o => { if (o.isMesh) styleMesh(o); });
+  const meshes = [];
+  obj.traverse(o => { if (o.isMesh && !o.userData.isOutline) meshes.push(o); });
+  for (const m of meshes) styleMesh(m);
   return obj;
 }
 

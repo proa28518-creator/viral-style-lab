@@ -14,7 +14,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffe
 renderer.setSize(W, H); renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = STYLE === 'b' ? 1.35 : STYLE === 'c' ? 1.25 : 1.15;
+renderer.toneMappingExposure = STYLE === 'b' ? 1.0 : STYLE === 'c' ? 1.05 : 1.15;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 app.appendChild(renderer.domElement);
 
@@ -31,7 +31,7 @@ camera.lookAt(0, 1.35, 0);
 const hemi = new THREE.HemisphereLight(
   STYLE === 'b' ? 0xdfe4ff : 0x8fb2d8,
   STYLE === 'c' ? 0x14262a : 0x2a1d14,
-  STYLE === 'b' ? 1.25 : 0.65);
+  STYLE === 'b' ? 0.85 : 0.65);
 scene.add(hemi);
 const key = new THREE.PointLight(0xffb45e, STYLE === 'b' ? 38 : 62, 22, 2);
 key.position.set(-1.7, 2.9, 1.4); key.castShadow = true;
